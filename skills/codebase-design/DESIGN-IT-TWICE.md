@@ -18,7 +18,7 @@ Show this to the user, then immediately proceed to Step 2. The user reads and th
 
 ### 2. Design candidates
 
-Produce distinct candidate interfaces using the available subagent tool and capacity. Delegate independent candidates in parallel when possible. If capacity or the tool is unavailable, design the candidates sequentially. Each candidate must satisfy the same observed contracts and differ in ownership or interface shape, not merely naming.
+Produce distinct candidate interfaces with the host's subagent tool, one subagent per candidate, all launched together. Without a subagent tool, design the candidates yourself, one at a time. Each candidate must satisfy the same observed contracts and differ in ownership or interface shape, not merely naming.
 
 Give each candidate a technical brief (file paths, coupling details, dependency category from [DEEPENING.md](DEEPENING.md), what sits behind the seam). Pass it to a subagent when delegating, or use it directly when working sequentially. Assign different design constraints:
 

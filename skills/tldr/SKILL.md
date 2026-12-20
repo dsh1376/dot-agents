@@ -2,7 +2,6 @@
 name: tldr
 description: Append a one-line TLDR summary to the prior response. User-invoked via /tldr only.
 disable-model-invocation: true
-user-invocable: true
 ---
 
 Use only when the user requests `/tldr` or explicitly invokes this skill. Append one line summarizing the prior response's verdict.

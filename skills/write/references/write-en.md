@@ -58,7 +58,7 @@ Examples, not exhaustive -- any construction that performs insight rather than d
 
 **Negative parallelism**: the single most common AI tell:
 > NO: "It's not bold. It's backwards." / "Not because X, but because Y." / "The question isn't X. The question is Y." / "Not a bug. Not a feature. A fundamental design flaw."
-> OK: State Y directly. Drop the negation entirely.
+> OK: State the point directly. Keep factual negatives. If "No daemon. No registry. No database." describes dependencies, write "It requires no daemon, registry, or database." Keep a claim about what the package contains separate from what it requires.
 
 **Rhetorical self-questions:**
 > NO: "The result? Devastating." / "The worst part? Nobody saw it coming."
@@ -75,6 +75,10 @@ Examples, not exhaustive -- any construction that performs insight rather than d
 **False ranges:**
 > NO: "From innovation to cultural transformation" (what's in between?)
 > OK: List the two things directly, or pick one.
+
+**Examples presented as the only choices**
+> NO: "Either A, B, or C. There is no fourth option."
+> OK: If the source gives examples, write "Options include A, B, and C." Check separately whether the list is complete and whether the reader can choose more than one.
 
 **Dramatic fragmentation**: manufactured emphasis via fragments, inside a sentence or as whole paragraphs:
 > NO: "He published this. Openly. In a book. As a priest." / "These weren't just products. And the software side matched. Then it professionalised."
@@ -104,7 +108,11 @@ Examples, not exhaustive -- any construction that performs insight rather than d
 
 **Grandiose stakes inflation:**
 > NO: "This will fundamentally reshape how we think about everything." / "will define the next era of computing"
-> OK: Say what it actually does.
+> OK: Say what actually changed. If a draft calls a 3% gain an "epic victory," keep the 3%, the metric, and the comparison the author supplied.
+
+**Qualifications that arrive too late**
+> NO: "X is best. To be precise, X is best only in scenario Y."
+> OK: If the author tested only Y, write "X performed best in the test of Y." Saying "only in Y" rules out other scenarios.
 
 **Pedagogical hand-holding**, including the sentence that announces a list or classification:
 > NO: "Let's break this down step by step." / "Let's unpack what this really means." / "Community data is an interesting piece. Diversity has to cover..." / "One detail is easy to miss. 'Output action' can mean..."

@@ -1,46 +1,57 @@
 # Read Methods Reference
 
-## Helper Directory
-
-Resolve once for the built-in fetcher, Feishu, or WeChat helper. Replace `<skill-base-dir>` with the installed Read skill or Waza dispatcher directory:
-
-```bash
-READ_SCRIPT_DIR=""
-for candidate in \
-  "<skill-base-dir>/scripts" \
-  "<skill-base-dir>/skills/read/scripts"; do
-  if [ -f "$candidate/fetch.sh" ]; then
-    READ_SCRIPT_DIR="$candidate"
-    break
-  fi
-done
-if [ -z "$READ_SCRIPT_DIR" ]; then
-  echo "read helper scripts not found under the installed skill base; reinstall Waza" >&2
-  exit 1
-fi
-```
+Script paths below are relative to the Read skill directory. The Python helpers declare their dependencies inline, so `uv run --script` installs them on first use.
 
 ## Built-in Fetcher
 
 ```bash
-bash "$READ_SCRIPT_DIR/fetch.sh" "{url}"
+scripts/fetch.sh "{url}"
 ```
 
 The script owns extraction order and content checks: request the source site and extract locally first. On failure, inspect its structured stderr. Only when the user has opted into third-party extraction for a public URL, run:
 
 ```bash
-bash "$READ_SCRIPT_DIR/fetch.sh" --use-proxy "{url}"
+scripts/fetch.sh --use-proxy "{url}"
 ```
 
 Do not send authenticated, internal, or otherwise sensitive URLs to third-party extraction services or reader plugins. An installed plugin is an optional reader under the same privacy boundary, not automatic permission to disclose a URL. If a reader returns JSON, extract its Markdown-bearing field before answering or saving.
+
+## X/Twitter
+
+`fetch.sh` usually gets only an `X` shell for an X post. Normalize the post URL to `https://x.com/<user>/status/<id>` first (drop `/photo/1`, `/video/1`, and query strings), then:
+
+1. Get the author and post text from X's official oEmbed endpoint:
+
+   ```bash
+   curl -sS -L -G "https://publish.twitter.com/oembed" \
+     --data-urlencode "url=$STATUS_URL" --data "omit_script=1"
+   ```
+
+   The JSON has `author_name` and the post text inside `html`. The endpoint returns an X error page instead of JSON when the URL contains `/photo/1`.
+
+2. Get media URLs from the public fxtwitter mirror:
+
+   ```bash
+   curl -sS -L "https://api.fxtwitter.com/<user>/status/<id>"
+   ```
+
+   Photo URLs are in `tweet.media.photos[].url` (`?name=orig` gets the full size), and all media entries are in `tweet.media.all[]`. The response also has `tweet.author.name` and `tweet.created_at`.
+
+3. Download the media to a session temp directory, then inspect it with the image tool:
+
+   ```bash
+   curl -sS -L "<media_url>" -o "<tmp>/tweet-media"
+   ```
+
+This is the user-approved fallback for public X/Twitter posts. `api.fxtwitter.com` is a third-party reader; use it only for public posts, never for protected accounts or sensitive content. The oEmbed endpoint is X's own.
 
 ## DeepSeek Search and Fetch
 
 Needs `DEEPSEEK_API_KEY` from the DeepSeek platform, exported in the shell profile. Without it the script exits 2 and sends nothing.
 
 ```bash
-python3 "$READ_SCRIPT_DIR/deepseek.py" search "{query}" --count 10
-python3 "$READ_SCRIPT_DIR/deepseek.py" fetch "{url}"
+uv run --script scripts/deepseek.py search "{query}" --count 10
+uv run --script scripts/deepseek.py fetch "{url}"
 ```
 
 - `search` prints numbered results with URL, site, date, `authority` (0-4, 3+ is highly authoritative) and `score` (0-3, 1.5+ is a strong match), plus a 600-800 character summary. Summaries are DeepSeek's index-time snapshot, so read the page before quoting a fact from it.
@@ -78,14 +89,14 @@ If local extraction fails, a third-party PDF reader may be used only for a publi
 ### Local PDF file
 
 ```bash
-# Best quality (requires: pip install marker-pdf)
-marker_single /path/to/file.pdf --output_dir "${READ_OUTPUT_DIR:-/tmp/waza-read}"
+# Best quality (marker-pdf runs through uvx; the first run downloads models)
+uvx --from marker-pdf marker_single /path/to/file.pdf --output_dir "${READ_OUTPUT_DIR:-$(mktemp -d)}"
 
 # Fast, text-heavy PDFs (requires: brew install poppler)
 pdftotext -layout /path/to/file.pdf - | sed 's/\f/\n---\n/g'
 
-# Python fallback (requires pypdf)
-python3 -c "
+# Python fallback
+uv run --with pypdf python -c "
 import pypdf, sys
 r = pypdf.PdfReader(sys.argv[1])
 print('\n\n'.join(p.extract_text() for p in r.pages))
@@ -96,26 +107,22 @@ Use `marker` when layout matters (papers, tables). Use `pdftotext` for speed.
 
 ## Feishu / Lark Document
 
-Use `READ_SCRIPT_DIR` from [Helper Directory](#helper-directory).
-
-Requires `requests` and Feishu app credentials:
+Requires Feishu app credentials:
 
 ```bash
-pip install requests  # one-time setup
 export FEISHU_APP_ID=your_app_id
 export FEISHU_APP_SECRET=your_app_secret
-python3 "$READ_SCRIPT_DIR/fetch_feishu.py" "{url}"
+uv run --script scripts/fetch_feishu.py "{url}"
 ```
 
 Supports: docx and wiki pages. Legacy `/docs/` pages are not supported by this script; convert them to docx first, or use a public-page fallback if the document is accessible without the API. App needs `docx:document:readonly` and `wiki:wiki:readonly` permissions.
 Output: YAML frontmatter (title, document_id, url) + Markdown body.
 
-Do not tell every user to install `lark-cli` up front. Use it as the user-login fallback when the API helper fails because app credentials are missing, or when the user explicitly prefers OAuth login over `FEISHU_APP_ID` / `FEISHU_APP_SECRET`:
+Use `lark-cli` only as the user-login fallback when the API helper fails because app credentials are missing, or when the user explicitly prefers OAuth login over `FEISHU_APP_ID` / `FEISHU_APP_SECRET`:
 
 ```bash
-npm install -g @larksuite/cli  # one-time setup if lark-cli is absent
-lark-cli auth login            # one-time login
-lark-cli docs +fetch --doc "{url}" --format json
+bunx @larksuite/cli auth login   # one-time login
+bunx @larksuite/cli docs +fetch --doc "{url}" --format json
 ```
 
 `lark-cli docs +fetch` returns structured document JSON, not final Markdown. Extract and convert the useful content before answering; do not return raw JSON.
@@ -127,6 +134,6 @@ Use [Built-in Fetcher](#built-in-fetcher) first, including its opt-in boundary f
 If extraction fails, use the built-in Playwright script to read the source page in a local browser (requires ~300 MB one-time install):
 
 ```bash
-pip install playwright beautifulsoup4 lxml && playwright install chromium
-python3 "$READ_SCRIPT_DIR/fetch_weixin.py" "{url}"
+uvx playwright install chromium   # one-time browser download
+uv run --script scripts/fetch_weixin.py "{url}"
 ```

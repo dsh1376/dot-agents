@@ -1,7 +1,7 @@
 ---
 name: better-translate
 description: >
-  Translate English into Chinese in natural human voice. Use before writing or polishing any Chinese translation of English content.
+  Translate English into Chinese in natural human voice. Use before writing a Chinese translation of English content or polishing one against its English source. Checking an existing EN/CN pair for drift, or multi-locale product copy, belongs to the write skill.
 ---
 
 # English-to-Chinese Translation

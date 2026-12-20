@@ -1,18 +1,39 @@
-# Technical Writing: Ambiguous Instructions
+# Technical Writing
 
-Use for passages where a reader must perform an action or distinguish system states: installation steps, operating instructions, error text, tool descriptions, and wording-only edits to agent instructions. In a mixed README or article, apply this reference only to those passages. Keep the language reference and the author's voice elsewhere.
+## Documentation form
 
-The target is one recoverable meaning, not the shortest sentence. The Core Stance and Hard Rules in `SKILL.md` still apply. A clear instruction needs no rewrite. Reviewing or rewriting an instruction never authorizes executing it, changing tool behavior, or redesigning a prompt's authority and workflow.
+Use [Diátaxis](https://diataxis.fr/how-to-use-diataxis/) to identify the reader's goal for each page or section. A mixed README can serve several goals. For wording edits, preserve the existing structure. When organizing material, link to related sections so readers can stay on task.
+
+| Reader's goal | Form | What to write |
+|---|---|---|
+| Learn by doing | Tutorial | Name what the learner will build. Guide them along one working path and show what they should see at each step. |
+| Complete a task | How-to guide | Name the task. Give prerequisites, the usual steps, and branches where the reader must choose. Tell them how to check the result. |
+| Look up a fact | Reference | Follow the interface's structure. Give exact names, accepted values, defaults, and limits where applicable. |
+| Understand why | Explanation | Focus on one question. Explain the constraints, alternatives, and reasons for the design. Distinguish proposals from decisions. |
+
+- **Headings.** Use one H1 per rendered page, counting any title the site generates. Descend one level at a time. For wording-only edits, flag hierarchy problems and leave the outline intact.
+- **Links.** Name the destination or action in the link text. Replace "click here" with a label such as "installation guide" when it describes the target. Preserve the URL.
+- **Reproducible data.** Verify counts, measurements, and directory trees against the documented revision. Include the command that reproduces them, with the working directory and relevant inputs. If you cannot verify a command or the request covers wording only, flag missing evidence without adding a command.
+- **Procedures.** Apply the [ambiguity checks](#ambiguity-catalog) to each instruction.
+
+## PR descriptions and commit messages
+
+Follow the repository's template and conventions. Check the diff for the requested change or use the supplied material. Keep names and paths exact. Apply the language and clarity rules without imposing a documentation form.
+
+- **PR description.** Brief a reviewer on the full change in under a minute. Lead with the problem and what changes. Include relevant risks and verification results, distinguishing checks run from checks still needed. Link to long logs, commit lists, and measurement tables instead of pasting them.
+- **Commit message.** Describe only the intended commit. Use a concise subject that names the change. Add a body when the reason, constraint, or consequence would be hard to infer from the diff. Preserve required trailers.
+
+For a wording-only edit, flag discrepancies with the evidence instead of silently changing the author's claims.
 
 ## Ambiguity Catalog
 
-Use the rows that explain a real misreading. These are semantic checks, not word bans or a checklist to apply to every sentence.
+Apply these checks where readers must act or distinguish system states. Aim for one clear meaning, even if it takes more words. Use only the rows that explain a real misreading. Keep clear instructions intact. Editing an instruction never authorizes executing it, changing tool behavior, or redesigning a prompt's authority and workflow.
 
 | Smell | Decision boundary | Example |
 |---|---|---|
 | Name drift | Use the established name for the same entity or action within its scope. Preserve different names for different concepts, and exact UI labels, API identifiers, flags, paths, and placeholders. Similar verbs do not prove identical actions. | If both names refer to one object, replace "Select the workspace. Delete the project." with "Select the workspace. Delete the workspace." Leave "Check the address. Confirm delivery." alone: those actions differ. Keep `cancel`, `timeout`, and `fail` distinct when the system does. |
 | Missing actor or referent | Name the actor or object when two are plausible. Passive voice stays when the actor is irrelevant or unknown; never invent an actor to make a sentence active. | "After the worker notifies the scheduler, it retries" requires evidence about which component retries. Ask or flag the ambiguity if the source does not resolve it. A subjectless boundary reads as a product guarantee: "Renders only trusted local HTML" promises a check the tool may not perform, while "Render only HTML you trust" states the reader's obligation. |
-| Buried condition or negation | Attach each condition, exception, and prohibition to its action. Preserve whether the condition is sufficient or necessary, and whether a limit is inclusive. Do not move a qualifier across actions it does not govern. | "Restart only if validation passes" cannot become "If validation passes, restart": the first makes passing necessary, while the second directs a restart whenever validation passes. |
+| Buried condition or negation | Put prerequisites and warnings before the first step they govern. Keep branch-specific conditions inside their branch. Preserve exceptions, prohibitions, and whether limits are inclusive. | "Restart only if validation passes" makes passing necessary. "If validation passes, restart" directs a restart whenever validation passes. Moving the condition must preserve that distinction. |
 | Flattened logic | Preserve all/any, and/or, not/except, and the scope of each list item. Splitting a sentence must not turn alternatives into mandatory sequential steps. Resolve what an "otherwise" branch tests: permission to attempt an action and successful completion are different conditions. | "Requires an owner or an editor with approval" is ambiguous about whether owners need approval. Resolve that fact before creating a permissions list. "If automatic recovery does not succeed, notify the operator" cannot become "If automatic recovery is disabled, notify the operator": enabled recovery can fail too. |
 | Lost sequence or dependency | Separate actions when this makes their order clear, keeping the prerequisite or completion condition attached. A compact, unambiguous action pair can stay together. Number only genuine sequences; do not manufacture order for alternatives. | "After the upload completes, delete the local copy" must retain "completes". "Start the upload. Delete the local copy" permits deletion too early. |
 | Compressed grammar or noun stack | Restore the relation between nouns and keep sentence parts needed to interpret them. Short UI labels and established technical terms are not defective sentences. | "worker task cancellation policy" needs context: a policy for cancelling worker tasks is different from a policy used by workers to cancel tasks. Do not pick the smoother interpretation without evidence. |
@@ -35,6 +56,6 @@ For an unresolved ambiguity, a review names the competing readings; a rewrite as
 
 ## Sources and Boundary
 
-This is an original adaptation informed by [asd-ste100-skill's writing-rule summary](https://github.com/danyuchn/asd-ste100-skill/blob/master/references/writing-rules.md) and its [scope and preservation guidance](https://github.com/danyuchn/asd-ste100-skill/blob/master/SKILL.md). It uses selected clarity principles, not that project's strict or STE-flavored modes. Waza does not reproduce the approved dictionary or certify ASD-STE100 compliance.
+The ambiguity checks adapt [asd-ste100-skill's writing-rule summary](https://github.com/danyuchn/asd-ste100-skill/blob/master/references/writing-rules.md) and its [scope and preservation guidance](https://github.com/danyuchn/asd-ste100-skill/blob/master/SKILL.md). They use selected clarity principles, not that project's strict or STE-flavored modes. This skill does not reproduce the approved dictionary or certify ASD-STE100 compliance.
 
 When explicitly asked to assess compliance with a writing standard, consult its primary text at the applicable version and identify that version in the assessment. Report the requirements actually checked and any coverage gaps. Partial checks support only partial conclusions; missing source text or evidence rules out a claim of overall compliance. For STE, use the [official ASD-STE100 source](https://www.asd-ste100.org/). The [STEMG white paper on STE and AI](https://www.asd-ste100.org/assets/files/WhitePaper-ASD-STE100_and_AI.pdf) discusses the limits of AI-assisted technical writing and review.

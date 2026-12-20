@@ -1,4 +1,8 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.9"
+# dependencies = []
+# ///
 """Check punctuation and CJK/Latin mixing in prose, by locale.
 
 Flags half-width punctuation inside CJK sentences (including across a markdown
@@ -8,7 +12,7 @@ spacing between CJK and Latin, and em/en dashes. Skips fenced code blocks,
 inline code, URLs, and link targets so punctuation that belongs to code is
 never flagged.
 
-Run as: python3 check_punctuation.py [--lang LANG] [--fix] [FILE]
+Run as: uv run --script check_punctuation.py [--lang LANG] [--fix] [FILE]
   --lang  zh | en | ja | auto   (default: auto). auto classifies the whole
           input by fixed priority: any kana is ja, else any CJK is zh, else
           any Hangul is ko (reserved, skipped), else en. Pass --lang

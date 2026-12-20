@@ -3,8 +3,8 @@
 #
 # Privacy-first cascade:
 #   Default (no --use-proxy): local extractor only. URL is never sent to a
-#   third party. Best quality when readability-lxml + html2text are pip-
-#   installed; degrades to a stdlib-only stripper otherwise.
+#   third party. uv installs readability-lxml + html2text from the
+#   script's inline metadata.
 #
 #   With --use-proxy: tries local first, then the DeepSeek Fetch API when
 #   DEEPSEEK_API_KEY is set, then defuddle.md, then r.jina.ai.
@@ -74,7 +74,7 @@ _with_retry() {
 }
 
 # Tier 1: local extractor. Always tried first.
-if OUT=$(python3 "$SCRIPT_DIR/fetch_local.py" "$URL" 2>"$LOCAL_ERR"); then
+if OUT=$(uv run --quiet --script "$SCRIPT_DIR/fetch_local.py" "$URL" 2>"$LOCAL_ERR"); then
   cat "$LOCAL_ERR" >&2 2>/dev/null || true
   echo "$OUT"
   exit 0
@@ -90,7 +90,7 @@ fi
 # Tier 2: DeepSeek Fetch API, only when the user has a DEEPSEEK_API_KEY
 # (third party, billed per request; user opted in via --use-proxy).
 if [ -n "${DEEPSEEK_API_KEY:-}" ]; then
-  if OUT=$(python3 "$SCRIPT_DIR/deepseek.py" fetch "$URL" 2>/dev/null) && _has_content "$OUT"; then
+  if OUT=$(uv run --quiet --script "$SCRIPT_DIR/deepseek.py" fetch "$URL" 2>/dev/null) && _has_content "$OUT"; then
     echo "[fetch] tier=deepseek status=ok" >&2
     echo "$OUT"
     exit 0

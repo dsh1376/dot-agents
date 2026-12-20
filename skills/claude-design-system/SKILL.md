@@ -1,7 +1,7 @@
 ---
 name: claude-design-system
 description: >-
-  Build or restyle chat and AI-assistant UI in the Claude desktop app's visual language (CDS): clay accent, warm four-level surfaces, Inter type, Phosphor icons, 20px dual-ring composer, message bubbles, thinking accordion, streaming grapheme reveal, spring presets. Use when a UI should look like Claude or uses these tokens. frontend-skill owns general page composition.
+  Build or restyle chat and AI-assistant UI in the Claude desktop app's visual language (CDS): clay accent, warm four-level surfaces, Inter type, Phosphor icons, 20px dual-ring composer, message bubbles, thinking accordion, streaming grapheme reveal, spring presets. Use when a UI should look like Claude or uses these tokens. The ui skill owns general page composition.
 ---
 
 # Claude Design System (CDS)

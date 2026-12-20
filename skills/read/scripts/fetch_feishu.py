@@ -1,4 +1,8 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.9"
+# dependencies = ["requests"]
+# ///
 """Fetch Feishu/Lark document as Markdown via Feishu Open API.
 
 Special thanks to joeseesun for the excellent qiaomu-markdown-proxy project,
@@ -6,7 +10,7 @@ which inspired the Feishu API integration and document parsing approach here.
 https://github.com/joeseesun/qiaomu-markdown-proxy
 
 Default path:
-    pip install requests
+    uv run --script fetch_feishu.py <feishu_url>
 
 Setup:
     export FEISHU_APP_ID=your_app_id
@@ -14,13 +18,12 @@ Setup:
     App needs: docx:document:readonly, wiki:wiki:readonly
 
 Alternative user-login path:
-    npm install -g @larksuite/cli
-    lark-cli auth login
-    lark-cli docs +fetch --doc <feishu_url>
+    bunx @larksuite/cli auth login
+    bunx @larksuite/cli docs +fetch --doc <feishu_url>
 
 Usage:
-    python3 fetch_feishu.py <feishu_url>
-    python3 fetch_feishu.py <feishu_url> --json
+    uv run --script fetch_feishu.py <feishu_url>
+    uv run --script fetch_feishu.py <feishu_url> --json
 """
 
 import sys
@@ -38,8 +41,8 @@ API = "https://open.feishu.cn/open-apis"
 TIMEOUT = 20
 LARK_CLI_HINT = (
     "For user-login access instead of app credentials, install/configure lark-cli "
-    "(npm install -g @larksuite/cli && lark-cli auth login), then run "
-    "lark-cli docs +fetch --doc <feishu_url>."
+    "(bunx @larksuite/cli auth login), then run "
+    "bunx @larksuite/cli docs +fetch --doc <feishu_url>."
 )
 
 
@@ -52,7 +55,7 @@ def get_token():
     app_secret = os.environ.get("FEISHU_APP_SECRET")
     missing = []
     if requests is None:
-        missing.append("Python package requests not installed; run: pip install requests")
+        missing.append("Python package requests not installed; run: uv run --script fetch_feishu.py")
     if not app_id or not app_secret:
         missing.append("FEISHU_APP_ID or FEISHU_APP_SECRET not set")
     if missing:
@@ -253,7 +256,7 @@ def to_markdown(r):
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         print("Usage: fetch_feishu.py <feishu_url> [--json]", file=sys.stderr)
-        print("  Default requires: pip install requests plus FEISHU_APP_ID and FEISHU_APP_SECRET", file=sys.stderr)
+        print("  Default requires: uv run --script plus FEISHU_APP_ID and FEISHU_APP_SECRET", file=sys.stderr)
         print(f"  Alternative: {LARK_CLI_HINT}", file=sys.stderr)
         sys.exit(1)
 

@@ -103,8 +103,8 @@ it, show when it is active, and expose a bounded command inventory. Do not turn 
 into a shell. A customer-created diagnostic bundle may include build and module
 versions, relevant configuration and tunables, a coherent snapshot, bounded
 recent events, reproduction actions, and returned errors. Exclude secrets and
-unrelated user data at the source; let the user inspect the bundle before sending
-it when feasible. Treat memory dumps as separate sensitive artifacts.
+unrelated user data at the source; show the user the bundle contents before it
+is sent. Treat memory dumps as separate sensitive artifacts.
 
 For visual placement, thresholds, animation feel, audio levels, or other
 judgment-dependent behavior, expose live bounded controls instead of repeating

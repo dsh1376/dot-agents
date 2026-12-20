@@ -169,7 +169,7 @@ replaced with constexpr test inputs. Iterate in a temporary translation unit
 with `-fsyntax-only`: edit, compile, inspect the diagnostic, and refine the case
 without repeatedly starting the whole application under a sanitizer.
 
-Call the original constexpr implementation when possible. Otherwise make a
+If the original implementation is constexpr, call it. Otherwise make a
 temporary constexpr copy, preserving its types, arithmetic, control flow, and
 relevant lifetime relationships; replace only the I/O boundary. Force evaluation
 with a constexpr initializer, `static_assert`, or a C++20 `consteval` call.

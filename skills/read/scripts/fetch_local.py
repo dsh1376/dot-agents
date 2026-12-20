@@ -1,9 +1,13 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["readability-lxml", "html2text", "truststore"]
+# ///
 """Local URL → Markdown extractor. Privacy-preserving tier 1 for fetch.sh.
 
 Two paths, picked at runtime:
 
-1. **Best path**: `readability-lxml` + `html2text` installed. Extract main
+1. **Best path**: `readability-lxml` + `html2text` installed (`uv run --script` installs both). Extract main
    content via readability scoring, convert to clean Markdown. Quality close
    to defuddle.md / r.jina.ai for static pages.
 
@@ -29,6 +33,13 @@ import sys
 import urllib.error
 import urllib.request
 from html.parser import HTMLParser
+
+try:  # uv-managed Python ships no CA bundle; trust the OS certificate store.
+    import truststore
+
+    truststore.inject_into_ssl()
+except ImportError:
+    pass
 
 
 USER_AGENT = (
@@ -186,7 +197,7 @@ def main() -> int:
             print(
                 "[fetch] tier=local status=fail "
                 "reason=\"--prefer readability but readability-lxml or html2text not installed; "
-                "install with: pip install --user readability-lxml html2text\"",
+                "run with: uv run --script fetch_local.py\"",
                 file=sys.stderr,
             )
             return 1

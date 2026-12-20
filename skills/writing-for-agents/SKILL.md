@@ -1,64 +1,48 @@
 ---
 name: writing-for-agents
-description: Improve agent instructions and their harness. Use when creating or editing skills, AGENTS.md, CLAUDE.md, or reference documents agents consume.
+description: Write, review, or improve LLM prompts and agent instructions, including AGENTS.md, CLAUDE.md, skills, rules, memory, and references. Also use for agent-facing tool schemas, MCP prompts, CLI responses, and prompt evaluations.
 ---
 
-Make the agent's process predictable through clear context, usable tools, and observable completion criteria. Improve the environment that produces the behavior.
+# Writing for agents
 
-## Workflow
+Start with the behavior the user wants. For a prompt-writing request, return a ready-to-use prompt. Carry out the task described inside it only if the user also asks for execution.
 
-1. **Inspect the harness.** Read the owning instructions and their callers. Inspect referenced files, scripts, configuration, and available tools. Identify a concrete failure or missing capability before adding a rule.
-2. **Choose the owner.** Fix executable behavior in its tool or check. Keep discoverable facts in configuration. Put durable judgment and constraints in the narrowest instruction file that needs them.
-3. **Edit the path.** Give each entry point a distinct trigger. Order steps by dependency and put branch-specific reference behind a conditional pointer. Preserve user constraints while removing duplicate meanings.
-4. **Validate structure.** Check metadata, local pointers, script paths, and command behavior from the target workspace. For skills, read [SKILL-MECHANICS.md](SKILL-MECHANICS.md).
-5. **Exercise behavior.** Use a representative task and a relevant failure case. Check routing, reachable tools, expected output, and the stopping condition. Report which checks ran and which behavior remains untested.
+## Draft the prompt
 
-Done means each changed instruction has an owner, each required pointer resolves, and completion can be distinguished from failure. A shorter document or passing linter alone does not prove better agent behavior.
+1. Identify the target model and what it will know at the start. For reusable instructions, assume a fresh agent without this conversation. For evaluations, use the model under test.
+2. State the goal and requested output. Include relevant observations, inputs, and real constraints. Distinguish a suspected cause from a verified fact.
+3. Make success observable. For an engineering task, say what must change, what must stay unchanged, and what evidence would establish both. Leave the method open unless it affects correctness or the user specified it.
+4. Read the prompt as the recipient. Resolve contradictions and preserve scope, permissions, failure handling, and stopping conditions. Remove context that cannot change a decision.
 
-## Context pointers
+Use only the parts the task needs. For a short follow-up, reuse context the recipient already has. When editing a prompt, preserve useful domain detail and change only what addresses the request.
 
-A **context pointer** names out-of-context material and the condition for reading it. A skill description and an `AGENTS.md` link serve the same purpose.
+## Make decisions unambiguous
 
-- Front-load the concept that should trigger retrieval.
-- Name each distinct branch once. Collapse synonyms for the same branch.
-- Say what the target supplies and when it is needed.
-- Use explicit relative Markdown links for bundled files. Resolve them from the containing document, not the shell's working directory.
+State the desired action directly. Keep a prohibition when it prevents a plausible mistake. For a diagnosis without a fix, write "Reproduce the failure and report the trigger. Leave the code unchanged."
 
-If required material is repeatedly missed, sharpen its pointer first. Inline it only when a clearer pointer still fails.
+Choose conditions by their logical meaning. The same distinctions apply to `if` and `only if`.
 
-## Information hierarchy
+| Wording | When Y holds | When Y is false |
+|---|---|---|
+| Do X when Y | Do X | Unspecified |
+| Do X only when Y | Unspecified | Do not do X |
+| Do X if and only if Y | Do X | Do not do X |
 
-Place material where it is needed:
+For example, "Override the timeout only when a different limit is justified" rules out unjustified changes. It leaves the decision open when the change is justified. Replacing "only when" with "when" directs the agent to make the change in that case.
 
-1. **Steps:** ordered actions, prerequisites, and completion criteria on the current path.
-2. **In-file reference:** definitions and rules shared by those steps.
-3. **Disclosed reference:** branch-specific details reached through a conditional pointer.
+## Keep instructions focused
 
-Inline what every branch needs. Disclose what only some branches use. Keep a concept's definition, constraints, and caveats together.
+- Give each rule one home. Group related steps in dependency order under descriptive headings. Use established terms and define specialized meanings once.
+- Use Markdown for prose, explicit delimiters for nested examples or source text, and pseudocode only when it clarifies control flow. Avoid layouts that rely on spacing.
+- Resolve missing context before adding emphasis. Keep examples or repeated warnings only when they clarify a decision the target model would otherwise miss.
+- For reasoning models, start with direct instructions. Request the result and supporting evidence. See [OpenAI's reasoning guidance](https://developers.openai.com/api/docs/guides/reasoning-best-practices#how-to-prompt-reasoning-models-effectively).
 
-Every split has a cost. Always-loaded descriptions and instructions spend **context load** on every turn. Material the human must remember spends **cognitive load**. Split when a distinct branch or invocation earns that cost, not to meet a line count.
+## Task-specific guidance
 
-## Completion criteria
+Read the references that apply before editing. A one-off prompt usually needs none.
 
-Specify observable evidence: every changed model accounted for, each cited source read, a command's output checked, or the failing scenario passing.
-
-**Clarity** distinguishes done from not done. **Demand** determines how much evidence is required. A criterion should cover the whole relevant scope without requiring unrelated work.
-
-Later steps can tempt an agent to rush a fuzzy criterion. Sharpen the criterion first. If observed rushing persists, split the sequence across a real context boundary, such as a handoff or scoped subagent task. Moving text under another heading does not hide it.
-
-## Leading words
-
-Use established concepts as compact hooks: **red** for a test that demonstrably fails, **frontier** for decisions whose prerequisites are settled. Define specialized meanings once.
-
-Repeat the hook where useful, not its full explanation. Prefer a familiar term over an invented label that needs more explanation than it saves.
-
-State the desired action positively. Keep prohibitions for hard boundaries, paired with the allowed next step.
-
-## Pruning and harness repairs
-
-- **Single source:** keep each meaning in one authoritative place. Point callers there.
-- **Environment:** derive commands, versions, paths, and capabilities from their owners. Cache only expensive lookups, with a refresh condition.
-- **Relevance:** retain constraints and failure modes that affect this document's task. Remove stale instructions and unrelated branches.
-- **No-ops:** remove a sentence when it adds no behavior beyond the active harness. Settle uncertain cases through task evidence, not stronger wording.
-- **Feedback:** turn repeated mechanical failures into checks or tool fixes. Keep judgment in prose, where context matters.
-- **Scope:** preserve useful domain expertise. Repair observed friction without adding new policies, artifacts, or approval gates unrelated to the request.
+- For persistent agent rules, memory, or instruction files, use [agent instructions](references/agent-instructions.md) to locate the rule and verify its effect.
+- For skills, also check [skill mechanics](references/skill-mechanics.md) for invocation, metadata, and bundled resources.
+- For deciding what to load when, or designing tool, script, and CLI results, use [progressive disclosure](references/progressive-disclosure.md).
+- For JSON Schema and MCP tool prompts, use [tool schemas](references/tool-schemas.md).
+- For writing or tuning LLM tests and evaluations, use [testing prompts](references/testing-prompts.md).

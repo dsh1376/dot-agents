@@ -1,4 +1,8 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["truststore"]
+# ///
 """Web search and page fetch through the DeepSeek Search/Fetch API.
 
 Opt-in third-party tier: the query or URL is sent to DeepSeek and billed per
@@ -19,6 +23,13 @@ import os
 import sys
 import urllib.error
 import urllib.request
+
+try:  # uv-managed Python ships no CA bundle; trust the OS certificate store.
+    import truststore
+
+    truststore.inject_into_ssl()
+except ImportError:
+    pass
 
 API = "https://api.deepseek.com/v1/tools/"
 TIMEOUT = 60

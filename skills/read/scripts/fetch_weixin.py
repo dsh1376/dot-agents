@@ -1,4 +1,8 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.9"
+# dependencies = ["playwright", "beautifulsoup4", "lxml"]
+# ///
 """Fetch WeChat public account article as Markdown using Playwright + BeautifulSoup.
 
 Special thanks to joeseesun for the excellent qiaomu-markdown-proxy project,
@@ -6,12 +10,11 @@ which inspired the Playwright-based WeChat scraping approach in this script.
 https://github.com/joeseesun/qiaomu-markdown-proxy
 
 Requirements:
-    pip install playwright beautifulsoup4 lxml
-    playwright install chromium
+    uvx playwright install chromium
 
 Usage:
-    python3 fetch_weixin.py <url>
-    python3 fetch_weixin.py <url> --json
+    uv run --script fetch_weixin.py <url>
+    uv run --script fetch_weixin.py <url> --json
 """
 
 import sys
@@ -28,7 +31,7 @@ async def fetch(url: str) -> dict:
         from playwright.async_api import async_playwright
         from bs4 import BeautifulSoup
     except ImportError as e:
-        return {"error": str(e) + "\nRun: pip install playwright beautifulsoup4 lxml && playwright install chromium"}
+        return {"error": str(e) + "\nRun: uvx playwright install chromium, then uv run --script fetch_weixin.py"}
 
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)

@@ -52,7 +52,8 @@ Before writing intrinsics:
 1. Enable vectorization and missed-optimization remarks.
 2. Inspect optimized assembly or compiler IR for the hot loop.
 3. Confirm vector width, loads/stores, branches, spills, calls, and remainder.
-4. Compare GCC/Clang or relevant deployment compilers when feasible.
+4. Compare every deployment compiler. With one deployment compiler, also compile
+   with whichever of GCC and Clang is installed.
 5. Benchmark the compiler-generated version as the baseline.
 
 Warnings and reports are evidence, not verdicts. A vectorized loop can be slower

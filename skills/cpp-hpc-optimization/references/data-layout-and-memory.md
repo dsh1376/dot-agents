@@ -39,8 +39,8 @@ Data-oriented design begins with the operations performed over many elements:
 - What unit should be loaded, vectorized, scheduled, and synchronized?
 
 Draw the dataflow before choosing types. Optimize the bytes and dependency graph
-needed by the dominant transformation, while keeping conversion at cold
-boundaries where possible.
+needed by the dominant transformation. Keep conversion at cold boundaries; put
+a conversion on the hot path only when no cold boundary exists, and say so.
 
 ## Trace repeated queries to their producer
 
@@ -257,8 +257,9 @@ Alignment has distinct purposes:
 - isolate independently written synchronization state to prevent false sharing.
 
 Over-alignment can increase stride, footprint, cache/TLB pressure, and allocator
-cost. `alignas(64)` is not portable proof of a cacheline; use the platform's
-destructive-interference size when available or a measured/configured value.
+cost. `alignas(64)` is not portable proof of a cacheline; use
+`std::hardware_destructive_interference_size` where the standard library defines
+it, otherwise a measured or configured value.
 
 Never parse packed external bytes by casting them to a C++ structure. Alignment,
 object lifetime, aliasing, padding, and endianness still apply.

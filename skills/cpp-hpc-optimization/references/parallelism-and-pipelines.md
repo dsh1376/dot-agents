@@ -49,7 +49,8 @@ resource. Sweep thread count and record:
 Compute-heavy kernels can scale to more cores than streaming memory-bound
 kernels. SMT may hide latency or contend for the same execution resources.
 Nested runtimes can oversubscribe the machine; establish one owner for thread
-budgets and compose libraries through arenas/executors when possible.
+budgets and compose libraries through its arenas or executors. Give a library
+that cannot join them a fixed thread count from that owner.
 
 For NUMA systems, place data by the threads that use it, partition ownership,
 and measure remote traffic. First-touch behavior is platform-specific, not a

@@ -1,6 +1,6 @@
 # Skill mechanics
 
-Use this reference when creating or editing a skill. [SKILL.md](SKILL.md) owns the general writing rules.
+Use this reference when creating or editing a skill. [Writing for agents](../SKILL.md) covers the general writing rules.
 
 ## Metadata and invocation
 
@@ -9,7 +9,7 @@ Keep a nonempty `name` and `description` in YAML frontmatter. Match the name to 
 Invocation controls vary by host. Inspect the host's documented schema and current skill catalog before relying on metadata such as `disable-model-invocation` or `user-invocable`. A field in a file is not evidence that the host enforces it.
 
 - **Automatic use:** describe the distinct tasks that benefit from the skill. Keep the body focused on what to do after selection.
-- **Explicit use:** where supported, set `disable-model-invocation: true`. Also state the explicit trigger in the body when accidental invocation would change scope, such as a harsh review or forced response format.
+- **Explicit use:** set `disable-model-invocation: true` and keep trigger guards out of the body. Claude Code enforces the flag: a disabled skill is absent from the model's skill list.
 
 Retain descriptions for portability and discovery. Do not assume that disabling automatic invocation hides a description or prevents reading a referenced file.
 
