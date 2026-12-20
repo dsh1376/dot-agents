@@ -1,6 +1,6 @@
 ---
 name: write
-description: "Drafts, reviews, and edits Chinese or English prose, technical documentation, instructions, PR descriptions, commit messages, and product copy. Use for localization and removing AI tone too. Excludes code comments; translating English into Chinese belongs to better-translate."
+description: "Drafts, reviews, and edits Chinese or English prose, technical documentation, instructions, PR descriptions, commit messages, and product copy. Use for localization and removing AI tone too. Excludes code comments; translating English into Chinese belongs to better-translate, and prompts, AGENTS.md, CLAUDE.md, and skills belong to writing-for-agents."
 when_to_use: "改稿, 润色, 去AI味, 帮我写文案, 审稿, 文档review, 技术文档, 技术说明改写, 指令消歧, PR 描述, 提交信息, clarify instructions, technical writing, PR description, commit message, 本地化文案, 多语言文案, i18n copy, localization copy, check this document, 推特, twitter, X推文, tweet, social post, draft, edit text, proofread, sound natural, polish, rewrite"
 ---
 
@@ -42,7 +42,7 @@ Default is a line-level rewrite of the supplied text. Take a mode only when its 
 | Maintainer reply on a public issue or PR | load `references/mode-public-reply.md` |
 | PR description or commit message | Follow [PR descriptions and commit messages](references/write-technical.md#pr-descriptions-and-commit-messages) for the requested change. |
 | Technical documentation, including READMEs and RFCs | Choose the [documentation form](references/write-technical.md#documentation-form) by reader need. |
-| Installation steps, operating instructions, error text, tool descriptions, or wording-only edits to agent instructions | Apply the [ambiguity catalog](references/write-technical.md#ambiguity-catalog) to those passages alongside the language reference. Prompt design and code behavior stay outside this mode. |
+| Installation steps, operating instructions, or error text | Apply the [ambiguity catalog](references/write-technical.md#ambiguity-catalog) to those passages alongside the language reference. Prompt design and code behavior stay outside this mode. |
 | Long draft with several sections, tables, or images that needs structural work | load `references/mode-long-form.md` |
 | EN/CN pair or mixed Chinese/English copy to check for drift | load `references/write-zh-bilingual.md`, which owns the judgment the Punctuation Gate does not check |
 | Product, site, or app copy across locales ("本地化文案", "多语言文案", "localization copy", "i18n copy", runtime catalog, release feed copy) | load `references/write-product-localization.md` and follow its review procedure; add `references/write-zh-bilingual.md` when Chinese is a locale |

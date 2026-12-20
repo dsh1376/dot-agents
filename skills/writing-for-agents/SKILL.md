@@ -1,6 +1,6 @@
 ---
 name: writing-for-agents
-description: Write, review, or improve LLM prompts and agent instructions, including AGENTS.md, CLAUDE.md, skills, rules, memory, and references. Also use for agent-facing tool schemas, MCP prompts, CLI responses, and prompt evaluations.
+description: Write, review, or improve LLM prompts and agent instructions, including AGENTS.md, CLAUDE.md, skills, rules, memory, and references. Also use for agent-facing tool schemas, MCP prompts, CLI responses, and prompt evaluations. Human-facing prose, READMEs, and installation steps belong to write.
 ---
 
 # Writing for agents

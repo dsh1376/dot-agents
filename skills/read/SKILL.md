@@ -31,7 +31,7 @@ After routing, load `references/read-methods.md` and run the commands for the ch
 
 `scripts/fetch.sh` is privacy-first. The cascade depends on whether the user opts into proxy services.
 
-- **Default (`fetch.sh URL`)**: fetch from the source site and extract locally, without sending the URL to a third-party extraction service. `fetch.sh` runs the extractor through `uv run --script`, which installs `readability-lxml` and `html2text` on first use. Run without uv, the extractor falls back to a stdlib HTML stripper (works but messier output).
+- **Default (`fetch.sh URL`)**: fetch from the source site and extract locally, without sending the URL to a third-party extraction service. `fetch.sh` runs the extractor through `uv run --script`, which installs `readability-lxml` and `html2text` on first use. When uv is missing, `fetch.sh` runs the extractor with `python3` and its stdlib HTML stripper (works but messier output).
 - **Opt-in (`fetch.sh --use-proxy URL`)**: local first, then `defuddle.md`, then `r.jina.ai`. Those third-party services receive the URL and may cache or log it. Reserve `--use-proxy` for JS-heavy pages, paywalls, or anything the local extractor cannot reach. For public X/Twitter posts, use the [X/Twitter method](references/read-methods.md#xtwitter) instead.
 
 - **DeepSeek (`scripts/deepseek.py`)**: runs only when `DEEPSEEK_API_KEY` is set, otherwise exits 2 with nothing sent. `search` is the fallback when built-in search is thin; with `--use-proxy`, `fetch.sh` also tries its Fetch API before defuddle. The query or URL goes to DeepSeek and each successful request is billed, so batch queries deliberately and keep private names, internal URLs, and credentials out of them.
