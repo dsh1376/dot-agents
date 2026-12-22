@@ -6,11 +6,11 @@ description: >
 
 # grep.app
 
-Search real-world code examples from over a million public GitHub repositories. Powered by [grep.app](https://grep.app) MCP. No API key required.
+Uses the [grep.app](https://grep.app) MCP. No API key required.
 
 ## searchGitHub
 
-Find real-world code examples by searching for **literal code patterns** (like grep), not keywords.
+Find real-world code examples by searching for **literal code patterns** (like grep). Keywords and questions such as `react tutorial` or `how to use` do not work.
 
 - `query` (required): literal code pattern (e.g. `useState(`, `import React from`, `async function`)
 - `language`: array of language filters (e.g. `Python`, `TypeScript`, `TSX`, `Java`, `Go`, `Rust`, `C#`, `YAML`, `Markdown`)
@@ -41,13 +41,3 @@ uv run --script scripts/mcpcall.py searchGitHub query:"export default" path:"/ro
 uv run --script scripts/mcpcall.py searchGitHub query:"(?s)useEffect\\(\\(\\) => \\{.*removeEventListener" useRegexp:true
 uv run --script scripts/mcpcall.py searchGitHub query:"(?s)try \\{.*await" useRegexp:true --args '{"language": ["TypeScript"]}'
 ```
-
-## Tips
-
-- Search for **actual code** that appears in files, not keywords or questions
-  - Good: `useState(`, `import React from`, `async function`
-  - Bad: `react tutorial`, `best practices`, `how to use`
-- Use `(?s)` prefix in regex to match across multiple lines
-- Filter by `language` to narrow results to relevant file types
-- Filter by `repo` with org prefix (e.g. `vercel/`) to search within an organization
-- Combine `matchCase:true` with specific function names for precise matches

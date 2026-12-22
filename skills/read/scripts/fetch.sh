@@ -8,13 +8,13 @@
 #
 #   With --use-proxy: tries local first, then the DeepSeek Fetch API when
 #   DEEPSEEK_API_KEY is set, then defuddle.md, then r.jina.ai.
-#   Use this for JS-heavy pages, X/Twitter, paywalls, or anything the local
-#   extractor cannot reach. Be aware: the URL is sent to those third-party
-#   services and may be cached or logged. Never feed sensitive URLs through
-#   --use-proxy.
+#   Use this for JS-heavy pages, paywalls, or anything the local extractor
+#   cannot reach, and only after the user opts in. Be aware: the URL is sent
+#   to those third-party services and may be cached or logged. Never feed
+#   sensitive URLs through --use-proxy.
 #
 # Every tier writes a structured stderr line:
-#   [fetch] tier=<local|defuddle|jina> status=<ok|fail|skip> reason="..."
+#   [fetch] tier=<local|deepseek|defuddle|jina> status=<ok|fail|skip> reason="..."
 #
 # Special thanks to joeseesun for the qiaomu-markdown-proxy project, which
 # inspired the proxy cascade design:
@@ -91,7 +91,7 @@ cat "$LOCAL_ERR" >&2 2>/dev/null || true
 
 # Without --use-proxy, stop here. No third-party extraction service is used.
 if [ "$USE_PROXY" -eq 0 ]; then
-  echo "[fetch] status=fail reason=\"local extractor failed; rerun with --use-proxy to try defuddle.md and r.jina.ai (URL will be sent to those services)\"" >&2
+  echo "[fetch] status=fail reason=\"local extractor failed; ask the user before rerunning with --use-proxy, which sends the URL to DeepSeek (billed, only if DEEPSEEK_API_KEY is set), defuddle.md, and r.jina.ai; never use it for private URLs\"" >&2
   exit 1
 fi
 

@@ -1,7 +1,5 @@
 # Release Note Template Mode
 
-Loaded from `write` when the ask is a release note, changelog entry, or update-feed copy.
-
 Activate when: "release", "changelog", "version", "release notes"
 
 Format: target-project style by default. If no project style is available, use numbered items with bold labels and one sentence on user effect; bilingual output only when the project already ships bilingual release notes. Call out breaking changes and deprecations explicitly when present.
@@ -25,6 +23,6 @@ Before drafting, gather style references:
 - **Group by user-perceivable feature**, not by internal taxonomy. "Polish", "细节打磨", "Misc improvements", "Chores" are not categories users can act on. Group by product surface (Clean / Uninstall / Status / Settings) or by user-visible verb (Faster startup / New keyboard shortcut / Fixed crash on M3).
 - **Extract from `git log <last-published>..<candidate>`** rather than from memory. Read every `feat:` and `fix:` commit inside the artifact boundary; do not omit small items just because they look minor in commit form (iOS wrapper support, Dock cleanup, AV-vendor protection boundary are not "minor" from a user point of view).
 - **One sentence per item, naming the user-visible change**, not the implementation. The label and opening clause should tell a scanning reader what changed without requiring the rest of the sentence. "Use `CKDownloadQueue` observer for App Store updates" is not a release note; "App Store updates now run inside the app instead of opening App Store" is. Keep technical terms only when the intended reader uses them to recognize a feature, configure it, or act; an internal symbol or rule name is never the item.
-- **Bilingual structure**: when the project ships bilingual release notes, put the English block and the Chinese block as two parallel sections inside the same release item; do not interleave per bullet. For HTML-capable update-feed CDATA, separate language blocks with headings so the rendered update window does not collapse them together.
+- **Bilingual structure**: when the project ships bilingual release notes, put the English block first and the Chinese block second, as two parallel sections inside the same release item; do not interleave per bullet. Keep product and feature names consistent across both languages. For HTML-capable update-feed CDATA, separate language blocks with headings so the rendered update window does not collapse them together.
 - **Settle structure before localization.** Approve the source-language outcomes, order, and labels before translating. Every locale then preserves the same item count and order while using native register rather than mirroring source-language syntax.
 - **Punctuation**: Chinese full-width in Chinese blocks, ASCII in English blocks.

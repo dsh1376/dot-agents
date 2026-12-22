@@ -8,10 +8,6 @@ description: >
 
 Produce natural, accurate Chinese translations that read as if written by a native speaker — free of 翻译腔 (translationese) and AI slop patterns.
 
-## Overview
-
-AI models produce predictable defects in Chinese translation: English word order calqued into Chinese, filler phrases added for politeness, over-emphasis not present in the source, and tone shifts. This skill provides a structured iterative workflow to eliminate these issues through comprehension, translation, and repeated polish passes.
-
 ## When NOT to Use
 
 - Translating into languages other than Chinese
@@ -78,7 +74,6 @@ For unfamiliar patterns, consult [translation examples](references/translation-e
 
 After the three checks:
 
-1. Read the complete Chinese document from start to finish, as a Chinese reader, without referring to the English source.
-2. Ask: does this read like a native Chinese speaker wrote it? Any AI slop indicators or 翻译腔 remaining?
-3. Recheck any correction against the English source. Verify that names, numbers, claims, links, and code remain intact.
-4. Deliver the complete translation when every source passage is accounted for and no identified defect remains. Disclose unresolved material ambiguity.
+1. Read the complete Chinese document from start to finish, as a Chinese reader, without referring to the English source. Fix any remaining 翻译腔 or AI slop.
+2. Recheck any correction against the English source. Verify that names, numbers, claims, links, and code remain intact.
+3. Deliver the complete translation when every source passage is accounted for and no identified defect remains. Disclose unresolved material ambiguity.

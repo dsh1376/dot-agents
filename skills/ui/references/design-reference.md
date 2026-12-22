@@ -13,7 +13,7 @@ These combinations produce silent failures or incoherent output. Never combine t
 | Multiple Google Font families as display fonts | Competing personalities cancel each other out |
 | Glassmorphism backdrop-filter + solid `border: 1px solid` | Solid borders shatter the layered depth illusion |
 | Dark background + `#ffffff` text at full opacity | Too harsh; use `rgba(255,255,255,0.85)` or `#f0f0f0` |
-| Tailwind v4 `@theme` + dynamically constructed class names | `@theme` tokens generate utility classes JIT; if class names are built from variables or not present in scanned source, the class is purged and styles silently disappear. Fix: use static class names in source files, add to `safelist`, or define custom colors in `:root` + `extend.colors` in `tailwind.config.js` instead of `@theme` |
+| Tailwind v4 `@theme` + dynamically constructed class names | `@theme` tokens generate utility classes JIT; if class names are built from variables or not present in scanned source, the class is purged and styles silently disappear. Fix: use static class names in source files, safelist them with `@source inline()`, or define custom colors in `:root` + `extend.colors` in `tailwind.config.js` instead of `@theme` |
 
 Before writing the first component, name the single CSS strategy for the project: Tailwind only, CSS Modules only, or CSS-in-JS only. Do not drift from it.
 
@@ -58,9 +58,7 @@ Never draw illustrative imagery using inline SVG. SVG is for icons and geometric
 
 ## Production Quality Baseline
 
-Check before handoff. Accessibility and the CSS-pattern bans are non-negotiable; everything else below is craft detail in service of the locked direction.
-
-> Treat the sections below as craft details, not defaults. Only apply them when they serve the locked visual direction. If removing a detail changes nothing about how the interface feels, leave it out.
+Check before handoff. Accessibility and the CSS-pattern bans are non-negotiable; everything else below is craft detail. Apply it only when it serves the locked direction. If removing a detail changes nothing about how the interface feels, leave it out.
 
 ### Accessibility
 - Icon-only buttons need `aria-label`
@@ -76,7 +74,7 @@ Once motion is earned, duration follows the element: press feedback 100-160ms, t
 
 - Honor `prefers-reduced-motion`: disable or reduce animations when set
 - Animate `transform`/`opacity` only (compositor-friendly, no layout thrash)
-- Default to no bounce or elastic easing: real objects decelerate smoothly; use exponential ease-out (`ease-out-quart`, `ease-out-quint`, or `cubic-bezier(0.16,1,0.3,1)`). The exception is motion a finger or pointer is still driving (drag-to-dismiss, press-and-hold, momentum handoff), where a small bounce (`bounce` 0.1-0.3, or spring `dampingFraction` 0.6-0.8) reads as physical rather than decorative. Motion the system starts on its own stays strictly ease-out
+- Default to no bounce or elastic easing: real objects decelerate smoothly; use exponential ease-out (`ease-out-quart`, `ease-out-quint`, or `cubic-bezier(0.16,1,0.3,1)`). The exception is motion a finger or pointer is still driving (drag-to-dismiss, press-and-hold, momentum handoff), where a small bounce (`bounce` 0.1-0.3, or spring `dampingFraction` 0.6-0.8) reads as physical rather than decorative. Motion the system starts on its own stays strictly ease-out, apart from the short exit below
 - Never enter from `scale(0)` or exit to it: nothing physical appears out of nothing. Enter from `scale(0.95)` paired with `opacity: 0`; even a barely visible starting size makes the entrance read as an object arriving rather than materializing
 - Anchor the origin to the trigger: popovers, dropdowns, menus, and tooltips scale from the control that opened them, not from their own center (`transform-origin: var(--transform-origin)` in Base UI, `.scaleEffect(_:anchor:)` in SwiftUI). Modals are the exception and stay centered, because nothing anchors them
 - Interruptible animations: prefer CSS transitions for interactive state changes (hover, toggle, open/close) because they retarget mid-animation; reserve keyframe animations for staged sequences that run once (e.g., staggered page enters)
@@ -136,10 +134,6 @@ If swapping in different content would make the new component look out of place,
 - Spacing is a system, not a per-gap value. Run section spacing as one responsive ladder; when a page reads too airy or too tight, scale the whole set by a single factor across all breakpoints rather than tuning one gap. Asymmetry that survives tuning is structural.
 - Long-form and documentation surfaces stay light: a borderless prev/next text pager (not bordered cards), a sidebar active state as a thin rail rather than a filled block, and build-time zero-runtime-JS code highlighting (bake static spans, plain code stays the source) over a shipped highlighter.
 
-## Data Visualization Surfaces
-
-For dashboards, analytics views, chart-heavy interfaces, or number-dense displays, load `references/design-data-viz.md`. It owns dashboard defaults, chart selection, number alignment, and product-benchmark extraction.
-
 ## Reflex Fonts to Reject
 
 LLMs default to these because they dominate training data. Using them signals "no decision was made." Pick from foundries with a clear voice instead. The ban is on reflex use as a display face; informed product-UI use (e.g. Inter for a dense data table) is allowed when justified.
@@ -160,7 +154,7 @@ When the interface mixes Chinese, Japanese, or Korean with Latin, Latin-only typ
 - **Latin face first, system CJK face after** in the stack, so each script renders with correct glyphs: `font-family: -apple-system, "SF Pro Text", "PingFang SC", "Noto Sans SC", sans-serif;`. Latin runs use the Latin face; Han characters fall through to the CJK face.
 - **Give CJK body text more line-height than Latin**: roughly 1.7–1.8 for reading. Dense Hanzi needs more vertical room than the 1.4–1.5 that suits Latin body copy.
 - **Tag runs with `lang="zh"` / `lang="ja"` / `lang="en"`** so the browser picks the right font and line-breaking. Mixed-language paragraphs break badly without it.
-- **Serif reading modes need an explicit CJK serif fallback.** Most Latin "reading serif" webfonts carry no CJK glyphs, so a serif toggle silently drops Chinese back to a sans and looks broken. Pair them: `"Newsreader", "Songti SC", "Noto Serif SC", serif`.
+- **Serif reading modes need an explicit CJK serif fallback.** Most Latin "reading serif" webfonts carry no CJK glyphs, so a serif toggle silently drops Chinese back to a sans and looks broken. Pair them: `"Source Serif 4", "Songti SC", "Noto Serif SC", serif`.
 - **Do not apply negative letter-spacing to CJK runs.** The display-type tracking rule above is Latin-only; tightening tracking on Hanzi cramps the glyphs and reads as a rendering bug. Scope tracking to `lang="en"` runs.
 
 ## Color System: OKLCH Rules
@@ -254,8 +248,6 @@ These are audit prompts, not automatic implementation scope. Run through them be
 - [ ] **Cookie consent**: if the product's actual tracking and jurisdiction require consent, flag the missing flow and scope it to that requirement.
 - [ ] **Footer Privacy and Terms links**: if the product's legal and distribution requirements call for them, verify they are discoverable without inventing a new footer in an unrelated task.
 
-These are product-readiness questions. A visual-polish request may surface them, but does not authorize building them.
-
 ## App Shell Rules
 
 When building a sidebar + main workspace layout (Slack, Linear, Notion class):
@@ -263,11 +255,10 @@ When building a sidebar + main workspace layout (Slack, Linear, Notion class):
 - Surface hierarchy uses background-color steps and shadow only
 - All interactive elements get the standard press scale from Animation (`scale(0.96)` on active/press)
 - Button radius is consistent within each component type (pick one: pill, square, or one fixed value, do not mix)
-- Commit to a named radius scale before the first component (see Border radius system above)
 
 ## Options Guide
 
-When asked for design options, give at least 3 variations spread across genuinely different dimensions:
+How to spread the variations:
 
 - **Dimensions to vary**: visual density, typographic personality, color temperature, layout structure, motion character, amount of decoration, level of abstraction
 - **Mix approaches**: one option that follows existing conventions closely, one that remixes the brand DNA in a new way, one that is deliberately unexpected

@@ -1,7 +1,5 @@
 # Public Reply Mode (GitHub issue / PR)
 
-Loaded from `write` when the deliverable is a maintainer reply on a public issue or PR thread.
-
 Activate when: "回复 issue", "reply to PR", "comment on #N", "回 issue", or the user asks for the text of a GitHub issue / PR comment.
 
 Hard rules for the reply body:

@@ -1,7 +1,5 @@
 # Screenshot Iteration Mode
 
-Loaded from `ui` when the user supplies a screenshot of a rendered surface and wants it improved against that evidence.
-
 Activate when the user sends a screenshot or image alongside a complaint ("这里很丑", "这个不对", "fix this", "looks wrong"). The existing product is the direction. Skip the five-question direction lock.
 
 **Flow:**

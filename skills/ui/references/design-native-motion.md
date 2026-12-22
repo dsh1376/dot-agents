@@ -1,6 +1,6 @@
 # Native Motion Mapping
 
-Load when the surface is a native app (SwiftUI, UIKit, Jetpack Compose) rather than a web page. The motion judgment in `design-reference.md` is platform-independent: frequency decides whether something animates, duration follows the element, enter and exit use ease-out, press gets acknowledged. The idioms are not, and the platform defaults actively pull the other way. Native frameworks ship a symmetric ease-in-out as the reflex curve and no press feedback at all, which is the opposite of both rules.
+Load when the surface is a native app (SwiftUI, UIKit, Jetpack Compose) rather than a web page. The motion judgment in `design-reference.md` is platform-independent: frequency decides whether something animates, duration follows the element, enter uses ease-out, exit uses a short ease-in, press gets acknowledged. The idioms are not, and the platform defaults actively pull the other way. Native frameworks ship a symmetric ease-in-out as the reflex curve and no press feedback at all, which is the opposite of both rules.
 
 ## Translating the web idioms
 

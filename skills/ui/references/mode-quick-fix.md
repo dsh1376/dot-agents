@@ -1,7 +1,5 @@
 # Visual Quick-Fix Mode
 
-Loaded from `ui` when the ask is a bounded visual correction to an existing screen, not a new build.
-
 Activate when the user asks for a narrow visual repair with a concrete symptom: overflow, clipped or wrapped text, misalignment, spacing imbalance, contrast/readability, localized text not fitting, or compact responsive breakage. This is for fixing an existing surface, not redesigning it.
 
 Flow:

@@ -1,4 +1,4 @@
-> **How to use this file**: it is a catalog of smells, not a checklist to run top to bottom. The principles in `SKILL.md` Core Stance apply here too: over-editing is failure, the author's voice and genre win, and these lists are examples, not find-and-replace. A sentence that already reads natural stays. Match the smell, not the word. One trope used once may be fine; several together, or one repeating, is the smell.
+> The `SKILL.md` Core Stance applies to this catalog. One trope used once may be fine; several together, or one repeating, is the smell.
 
 ## English Scenario
 

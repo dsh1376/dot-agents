@@ -6,14 +6,12 @@ Treat the tool description and JSON Schema as one interface. Put each fact at th
 
 | Surface | What belongs here |
 |---|---|
-| Tool description | Purpose, material side effects, and normal follow-up actions. |
+| Tool description | Purpose, material side effects such as overwriting an existing file, and normal follow-up actions. |
 | Property description | Meaning, units, interpretation, and how to discover valid values. |
 | Schema structure | Types, enum values, required fields, allowed combinations, and bounds. |
 | Runtime result | Diagnostics and next steps specific to the actual outcome. |
 
-Let the schema express structural constraints. Remove prose that merely restates its enum choices, required fields, or ranges. Describe material behavior that affects the call, such as overwriting an existing file.
-
-Moving a paragraph into a field description improves placement; removing its duplicate reduces prompt size. Repeat a critical instruction only when the consuming client omits the relevant schema description or observed behavior justifies it.
+Remove prose that merely restates the schema's enum choices, required fields, or ranges. Repeat a critical instruction only when the consuming client omits the relevant schema description or observed behavior justifies it.
 
 ## Example: search_documents
 
@@ -21,8 +19,6 @@ Moving a paragraph into a field description improves placement; removing its dup
 - `query` description: "Words or phrases to match in document titles and content."
 - `limit` description: "Maximum number of matches to return."
 - Schema: `query` is a required string; `limit` is an integer from 1 to 100.
-
-The descriptions explain purpose and meaning; the schema carries types, required fields, and bounds.
 
 ## Reveal recovery through results
 

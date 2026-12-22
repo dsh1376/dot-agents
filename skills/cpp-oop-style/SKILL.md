@@ -99,23 +99,25 @@ struct Animal {
     virtual void someInterface(Dep *dep) = 0;   // collaborator injected, not owned
 };
 
-// Dog.h — concrete impl, declared minimally, defined in .cpp
+// Dog.h — factory only, callers never see the concrete type
+std::unique_ptr<Animal> makeDog();
+
+// Dog.cpp — concrete impl
 struct Dog final : Animal {
-    void someInterface(Dep *dep) override;
+    void someInterface(Dep *dep) override {
+        auto answer = dep->someQuery();   // reuse, don't reimplement per concrete dep
+        // ...
+    }
 private:
     int somePrivate{};
 };
 
-// Dog.cpp
-void Dog::someInterface(Dep *dep) {
-    auto answer = dep->someQuery();   // reuse, don't reimplement per concrete dep
-    // ...
-}
+std::unique_ptr<Animal> makeDog() { return std::make_unique<Dog>(); }
 
 // callSite.cpp — the composition root wires concrete to abstract
-auto dog = Dog{};
-auto dep1 = std::make_unique<Dep1>(someOptions);
-dog.someInterface(dep1.get());
+auto dog = makeDog();
+auto dep1 = makeDep1(someOptions);
+dog->someInterface(dep1.get());
 ```
 
 ## Class design
@@ -220,13 +222,7 @@ state-carrying behavior → strategy objects.
 **Interface/implementation split (header hygiene).** Put the pure-virtual
 interface in a small header; keep the concrete `…Impl final` entirely in the
 `.cpp`. Hand back the interface through a **factory**, so callers never see — or
-`#include` — the concrete type:
-
-```cpp
-// Foo.h
-struct Foo { virtual ~Foo() = default; virtual void run() = 0; };
-std::unique_ptr<Foo> createFoo(FooConfig const &cfg);   // factory returns the interface
-```
+`#include` — the concrete type (see `Widget` below).
 
 This is also how you select backends: define the factory once per backend
 directory and let the build system link exactly one. Swapping an implementation
@@ -235,9 +231,8 @@ a code change — the test double is just another implementation behind the seam
 
 **A single-implementation interface is justified — for hiding, not dispatch.**
 Even when only one `…Impl` will ever exist, the compile-firewall / ABI / test-seam
-payoff of point 2 still earns the interface — the deliberate exception to "don't
-over-abstract." The public header carries only the interface and a factory; the
-sole `…Impl` and its heavy headers stay in the `.cpp`:
+payoff of point 2 still earns the interface. For C++, this takes precedence over
+the two-adapter rule in the `codebase-design` skill:
 
 ```cpp
 // Widget.h — interface + factory are the whole public surface
@@ -367,9 +362,8 @@ This is a style for code that must live and change. Don't weaponize it:
 
 - **Don't pre-abstract.** A one-off internal helper does not need an interface.
   Add the *dispatch* seam when a second implementation actually appears (or is
-  imminent). This is about polymorphism only — a single-implementation interface
-  for a compile firewall, ABI boundary, or test seam is still justified (see
-  "single-implementation interface" under Class design).
+  imminent). This is about polymorphism only, not single-implementation
+  interfaces for hiding (see Class design).
 - **Hot paths prefer a template `Func` over `std::function`/virtual** for
   zero-overhead dispatch. (See `references/functors-callbacks.md`.) In a *measured*
   inner loop it is even fine to drop OOP entirely — raw intrinsics, free
@@ -495,10 +489,7 @@ You MUST proactively load these when the task touches their area:
   cache/locality, SIMD, parallelism, and hot-path polymorphism. Load it before
   designing or optimizing a high-throughput kernel or data structure; keep this
   skill's abstract boundaries on the cold/control side and dispatch into
-  homogeneous data batches on the measured hot side. For hot closed-set
-  polymorphism, prefer dense per-concrete-type pools such as
-  `vector<Dog>` plus `vector<Cat>` over per-element base pointers or variants;
-  keep any virtual dispatch at the pool/batch boundary.
+  homogeneous data batches on the measured hot side.
 - `references/sources.md` — original parallel101 material, exemplar code, and
   further-study tools. Load me when verifying provenance or rationale, or when
   looking for deeper examples behind a rule.

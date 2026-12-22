@@ -27,8 +27,6 @@ If unsure, suggest Quick Reference.
 
 Activate when: "一篇就够", "一站式参考", "整理成长文", "目的是大家只需要看这篇就好了", or the user wants a single authoritative reference on a topic.
 
-Goal: after reading the article, no one should need to search for anything else on this topic.
-
 Additional requirements on top of standard Deep Research:
 - Every major sub-topic must have its own section; nothing left as a footnote
 - Include worked examples, not just principles
@@ -50,7 +48,7 @@ Target: 5-10 sources for a blog post, 15-20 for a deep technical survey.
 
 ## Phase 2: Digest
 
-Work through the materials. For each piece: read it fully, keep what is good, cut ruthlessly what is not.
+Work through the materials. For each piece: read it fully, keep what is good, cut ruthlessly what is not. Digesting means building the mental model, not summarizing.
 
 For key claims, ask before including in the outline:
 - Does this idea appear in at least two different contexts from the same source?
@@ -85,15 +83,9 @@ When it reads clean from start to finish, the draft is ready for the user to pub
 - **Contradictions stay visible.** When two sources contradict on a factual claim, note both positions and the evidence each gives; never silently pick one.
 - **Stop at publish confirmation.** After the user confirms the article is ready, do not upload, post, distribute, or perform any publish action unless explicitly asked.
 
-## Gotchas
-
-| What happened | Rule |
-|---------------|------|
-| Phase 2 wrote summaries instead of teaching the concept | Digest means building the mental model. Summarizing is not digesting. |
-
 ## Output
 
-The artifact is the mode's exit from the table above. Report the saved path when files were written and complete the authorized handoff; publication requires an explicit request as stated in Hard Rules.
+The artifact is the mode's exit from the table above. Report the saved path when files were written and complete the authorized handoff.
 
 Within the requested format and scope, choose a representation for the reader's question: prose for conclusions, diagrams for relationships and branches, interactive examples for changing conditions, and animation or video for processes whose timing or motion matters. Add a representation only when it helps the reader understand or test the explanation; a research request alone does not require building an app or producing a video.
 

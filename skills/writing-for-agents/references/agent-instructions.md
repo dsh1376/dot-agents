@@ -1,7 +1,5 @@
 # Agent instructions
 
-Use this workflow for instructions that will outlive the current conversation.
-
 ## Locate the change
 
 1. Read the owning instructions and their callers. Inspect relevant references, configuration, scripts, and available tools. Identify the failure or missing capability before adding a rule.
@@ -24,7 +22,7 @@ A split should save the agent from loading irrelevant detail without making the 
 
 ## Verify the change
 
-Check metadata, links, script paths, and command behavior from the target workspace. For skills, check [skill mechanics](skill-mechanics.md).
+Check metadata, links, script paths, and command behavior from the target workspace.
 
 Try a representative task and a nearby case where the instruction should not apply or where a required input is missing. Check which instructions load, which tools are reachable, the output, and where the agent stops. Report what you verified and what remains untested.
 

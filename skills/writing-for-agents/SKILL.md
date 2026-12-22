@@ -28,7 +28,7 @@ Choose conditions by their logical meaning. The same distinctions apply to `if` 
 | Do X only when Y | Unspecified | Do not do X |
 | Do X if and only if Y | Do X | Do not do X |
 
-For example, "Override the timeout only when a different limit is justified" rules out unjustified changes. It leaves the decision open when the change is justified. Replacing "only when" with "when" directs the agent to make the change in that case.
+For example, "Override the timeout only when a different limit is justified" leaves the decision open when the change is justified. Replacing "only when" with "when" directs the agent to make the change.
 
 ## Keep instructions focused
 

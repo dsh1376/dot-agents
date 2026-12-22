@@ -6,8 +6,6 @@ when_to_use: "看这个链接, 读一下, 看看这个网页, 抓取网页, 搜�
 
 # Read: Read Any URL or PDF
 
-Fetch any URL or local PDF.
-
 - Plain "read this" / "看这个链接" requests: return a concise source-grounded summary, not a full Markdown dump.
 - Quotes and citations: return the requested excerpt or relevant claim with its source, within applicable quotation limits.
 - "convert", "fetch as Markdown", "全文", "save", and "下载": return or save the requested content as clean Markdown. For "原文", extraction, or `/learn`, match the requested passage or downstream scope; do not assume a full-text response.
@@ -32,9 +30,9 @@ After routing, load `references/read-methods.md` and run the commands for the ch
 `scripts/fetch.sh` is privacy-first. The cascade depends on whether the user opts into proxy services.
 
 - **Default (`fetch.sh URL`)**: fetch from the source site and extract locally, without sending the URL to a third-party extraction service. `fetch.sh` runs the extractor through `uv run --script`, which installs `readability-lxml` and `html2text` on first use. When uv is missing, `fetch.sh` runs the extractor with `python3` and its stdlib HTML stripper (works but messier output).
-- **Opt-in (`fetch.sh --use-proxy URL`)**: local first, then `defuddle.md`, then `r.jina.ai`. Those third-party services receive the URL and may cache or log it. Reserve `--use-proxy` for JS-heavy pages, paywalls, or anything the local extractor cannot reach. For public X/Twitter posts, use the [X/Twitter method](references/read-methods.md#xtwitter) instead.
+- **Opt-in (`fetch.sh --use-proxy URL`)**: local first, then DeepSeek when `DEEPSEEK_API_KEY` is set, then `defuddle.md`, then `r.jina.ai`. Those third-party services receive the URL and may cache or log it. Reserve `--use-proxy` for JS-heavy pages, paywalls, or anything the local extractor cannot reach. For public X/Twitter posts, use the [X/Twitter method](references/read-methods.md#xtwitter) instead.
 
-- **DeepSeek (`scripts/deepseek.py`)**: runs only when `DEEPSEEK_API_KEY` is set, otherwise exits 2 with nothing sent. `search` is the fallback when built-in search is thin; with `--use-proxy`, `fetch.sh` also tries its Fetch API before defuddle. The query or URL goes to DeepSeek and each successful request is billed, so batch queries deliberately and keep private names, internal URLs, and credentials out of them.
+- **DeepSeek (`scripts/deepseek.py`)**: runs only when `DEEPSEEK_API_KEY` is set, otherwise exits 2 with nothing sent. `search` is the fallback when built-in search is thin. The query or URL goes to DeepSeek and each successful request is billed, so batch queries deliberately and keep private names, internal URLs, and credentials out of them.
 
 Every tier emits a structured stderr line: `[fetch] tier=<name> status=<ok|fail> reason="..."`. Read the stderr if a fetch fails; it names the specific tier and reason.
 
@@ -44,15 +42,14 @@ Every tier emits a structured stderr line: `[fetch] tier=<name> status=<ok|fail>
 
 **Default: display only.** Do not create a file; use the output form requested by the user, with a summary for plain reading.
 
-**Save to the user-specified directory, or to a session temp directory when no directory was specified**, with YAML frontmatter when any of these are true:
+**Save to the directory named by the user or by `/learn`, or to a per-session temp directory when none was named**, with YAML frontmatter when any of these are true:
 - User explicitly asks: "save", "download", "保存", "下载", "keep this"
 - Called from within `/learn` (Phase 1 expects a file path to organize)
 - User says "save" or "保存" after seeing the output (use conversation content, do not re-fetch)
 
 When saving:
-- Prefer the directory named by the user or by `/learn`. If none is provided, create a per-session temp directory and report its full path.
 - If the file already exists, append `-1`, `-2`, etc. Never overwrite without confirmation.
-- Tell the user the saved path.
+- Tell the user the full saved path.
 
 When not saving:
 - Do not mention that a file was not saved. Just show the content.

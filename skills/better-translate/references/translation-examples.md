@@ -1,6 +1,6 @@
 # Translation Examples and Pattern Catalog
 
-Good vs bad translation examples, common 翻译腔 patterns, and a detailed quality checklist for English-to-Chinese translation.
+Good vs bad translation examples, common 翻译腔 patterns, and extra checks for English-to-Chinese translation.
 
 ## Good vs Bad Examples
 
@@ -15,7 +15,7 @@ Good vs bad translation examples, common 翻译腔 patterns, and a detailed qual
 Problems: "被执行的" is passive voice calqued from English. "分支指令的数量" is a rigid 的-chain. "优化循环" repeats "循环" awkwardly.
 
 **Good:**
-> 编译器通过循环展开进行优化，减少了分支指令的执行次数。
+> 编译器通过展开来优化循环，减少了分支指令的执行次数。
 
 ### Example 2: Prose
 
@@ -49,9 +49,9 @@ Problem: Chinese rarely uses 被 for neutral, non-adversative actions. The passi
 > The configuration file for the database connection pool.
 
 **Bad:**
-> 数据库连接池的配置文件。
+> 数据库的连接池的配置文件。
 
-Acceptable, but can be smoother:
+Problem: Two 的 in a row where compound nouns are natural.
 
 **Good:**
 > 数据库连接池配置文件。
@@ -84,38 +84,14 @@ Problems: Added "请" (politeness not in source), added "来执行操作" (elabo
 | "被称之为" | Over-formal passive naming | 被称之为方法 → 叫做方法 / 是方法 |
 | "其" overuse | Using 其 where 的 or 它 is natural | 其主要功能 → 它的主要功能 |
 
-## Detailed Quality Checklist
+## Extra Checks
 
-### Accuracy
+These add to the accuracy, fluency, and slop checks in `SKILL.md`.
 
-- [ ] Every sentence in the translation corresponds to a sentence in the source
-- [ ] No content from the source is missing
-- [ ] No content is added that the source does not contain
 - [ ] Technical terms are translated consistently throughout
-- [ ] Numbers, names, and code remain unchanged
-- [ ] Links and references point to the correct targets
-
-### Fluency
-
-- [ ] Each sentence reads smoothly on its own
-- [ ] Sentence-to-sentence transitions feel natural
-- [ ] No English word order patterns (subject-verb-object rigidness, trailing modifiers)
-- [ ] Paragraphs flow logically
 - [ ] No redundant pronouns (Chinese often omits subjects)
+- [ ] No trailing modifiers carried over from English
 - [ ] Measure words and classifiers are correct
-
-### Tone
-
-- [ ] Formality level matches the source
-- [ ] No added politeness markers (请, 您) where source is casual
-- [ ] No added emphasis (极其, 非常, 至关重要) beyond what source contains
-- [ ] No hedging phrases (值得注意的是, 不言而喻, 毋庸置疑) not in source
 - [ ] Imperative mood preserved where source uses imperatives
-
-### Formatting
-
-- [ ] Markdown headings, lists, and code blocks preserved
-- [ ] Bold, italic, and inline code formatting preserved
-- [ ] Tables render correctly
-- [ ] English punctuation not left in Chinese text (use ，。：；！？ instead of ,.:;!?)
+- [ ] Tables, bold, italic, and inline code render correctly
 - [ ] Chinese punctuation uses full-width characters

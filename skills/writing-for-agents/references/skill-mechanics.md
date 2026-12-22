@@ -1,7 +1,5 @@
 # Skill mechanics
 
-Use this reference when creating or editing a skill. [Writing for agents](../SKILL.md) covers the general writing rules.
-
 ## Metadata and invocation
 
 Keep a nonempty `name` and `description` in YAML frontmatter. Match the name to the directory. Write the description as a concise retrieval condition.
@@ -9,9 +7,9 @@ Keep a nonempty `name` and `description` in YAML frontmatter. Match the name to 
 Invocation controls vary by host. Inspect the host's documented schema and current skill catalog before relying on metadata such as `disable-model-invocation` or `user-invocable`. A field in a file is not evidence that the host enforces it.
 
 - **Automatic use:** describe the distinct tasks that benefit from the skill. Keep the body focused on what to do after selection.
-- **Explicit use:** set `disable-model-invocation: true` and keep trigger guards out of the body. Claude Code enforces the flag: a disabled skill is absent from the model's skill list.
+- **Explicit use:** set `disable-model-invocation: true` in the frontmatter for Claude Code and `policy.allow_implicit_invocation: false` in `agents/openai.yaml` for Codex. With its own setting, each host keeps the skill out of the model's context. Keep trigger guards out of the body.
 
-Retain descriptions for portability and discovery. Do not assume that disabling automatic invocation hides a description or prevents reading a referenced file.
+Retain descriptions for portability and discovery. On other hosts, do not assume that disabling automatic invocation hides a description. On any host, do not assume that it prevents reading a referenced file.
 
 ## Shared reference and routers
 

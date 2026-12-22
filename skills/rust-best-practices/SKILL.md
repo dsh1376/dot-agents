@@ -138,7 +138,6 @@ implements a cheap `Clone` by wrapping its state in `Arc<Inner>` internally.
   it is (`Bookings`, `Dispatcher`, `FooBuilder`). Don't repeat the module name in the
   type (`foo::Id`, not `foo::FooId`). Avoid abbreviations an outsider wouldn't know.
 - If you implement `len()`, implement `is_empty()`.
-- Feature names are bare: `std`, `serde`, `alloc`, never `use-std` or `no-std`.
 
 ### Model the domain with types
 
@@ -284,12 +283,13 @@ Pick the mechanism by contract:
 input, never rely on `catch_unwind` for control flow (it does nothing under
 `panic = "abort"` and can leave state inconsistent), and never catch a panic and continue
 inside a library. Where a panicking convenience is justified, pair it with a fallible API
-(`get` / `get_unchecked`, `new` / `try_new`) and document it under `# Panics`.
+(indexing / `get`, `new` / `try_new`) and document it under `# Panics`.
 
 **Every intentional panic carries a message with the relevant values:**
 `assert!(buf.len() >= HEADER, "buffer too small: {} bytes", buf.len())`,
-`expect("config is loaded before workers start")`. Prefer `expect("reason")` to
-`unwrap()`. Don't restate the condition as the message.
+`expect("config is loaded before workers start")`. Use no
+`unwrap()` outside tests and `main`; prefer `expect("reason")`. Don't restate the
+condition as the message.
 
 **Pattern-match instead of check-then-unwrap:** `if let Some(v) = opt { .. }` or
 `let Some(v) = opt else { return .. };`, never `if opt.is_some() { opt.unwrap() }`.
@@ -472,26 +472,7 @@ or `collect()` over push loops; reuse caller-owned buffers in hot APIs
 long-lived immutable sequences; `shrink_to_fit` on long-lived collections built without a
 reservation; a faster hasher (`foldhash`, `FxHash`) only for trusted keys; batch work
 instead of per-item locking; applications may set a `#[global_allocator]` such as
-`mimalloc`. Derive `Copy` for small plain types and never for large ones.
-
-## 13. Final checklist
-
-Before returning Rust code, confirm:
-
-- `cargo fmt`, `cargo clippy -- -D warnings`, and `cargo test` are clean.
-- No `unwrap()` outside tests and `main`; every `expect`, `assert`, and `panic` has a
-  message with the relevant values.
-- Public functions take `&str`, `&[T]`, `impl AsRef<_>`, or `impl IntoIterator`, not
-  `&String` or `&Vec<T>`.
-- Every public type derives `Debug` and the applicable common traits; error types
-  implement `Error + Display + Send + Sync + 'static`.
-- No `bool` parameters in public signatures; no hand-written `Ord` without matching
-  `PartialEq` and `Hash`.
-- No `.clone()` whose only job is to satisfy the borrow checker.
-- No glob imports, no preludes, no glob re-exports, no leaked third-party types.
-- Every `unsafe` block has a `// SAFETY:` comment; every `unsafe fn` has `# Safety` docs.
-- Public items have docs with a one-line summary and `# Errors` / `# Panics` where relevant.
-- Application code stayed simple; library code followed the API rules.
+`mimalloc`.
 
 ## References
 

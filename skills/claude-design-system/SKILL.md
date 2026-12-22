@@ -14,6 +14,7 @@ CDS is a calm, warm interface language for conversational products. One clay acc
 - The Storybook is third-party. It says it extracted its tokens from Claude.app. This skill copies the Storybook faithfully but does not verify it against Claude.app.
 - Second source: computed styles on https://claude.com/product/claude-code, Anthropic's own site, read 2026-10-19. It is first-party, so it wins for buttons, text color, and type.
 - Every value in the references is a literal from one of these sources unless it is marked as a skill recommendation or a computed check.
+- When the `ui` skill is also loaded, this skill wins for fonts, easing, and color. `ui` owns page composition.
 - The spark glyph is Anthropic's logo, and "Claude" is Anthropic's product name. Use your own mark and name unless the work is for Anthropic.
 
 ## Workflow

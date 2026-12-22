@@ -17,23 +17,15 @@ Optimize the measured data path, not the code that merely looks low-level.
 Preserve a simple reference implementation and make every optimization earn its
 complexity with correctness evidence and a representative benchmark.
 
-## Non-negotiable rules
+## Rules for every step
 
-1. **Define the contract first.** Record inputs, sizes, distributions, target
-   hardware, accuracy, determinism, memory, latency, and throughput objectives.
-2. **Pass the complexity gate.** Compare the best practical algorithmic families
-   for the actual size range before tuning constants inside one family.
-3. **Profile before kernel redesign.** Identify the hot path with end-to-end evidence.
-4. **Keep an oracle.** Retain a scalar or otherwise obviously-correct reference
-   implementation and compare every optimized path against it.
-5. **Model before tuning.** Estimate useful operations, bytes transferred,
-   working set, dependency depth, synchronization, and launch overhead.
-6. **Change one axis at a time.** Measure after each transformation and revert
+1. **Profile before kernel redesign.** Identify the hot path with end-to-end evidence.
+2. **Change one axis at a time.** Measure after each transformation and revert
    changes that do not win on the target workload.
-7. **Never encode a benchmark accident as a law.** Cache sizes, SIMD width,
+3. **Never encode a benchmark accident as a law.** Cache sizes, SIMD width,
    thread count, tile size, padding, and crossover thresholds are target- and
    workload-dependent.
-8. **Make ISA requirements explicit.** Use feature dispatch and a compatible
+4. **Make ISA requirements explicit.** Use feature dispatch and a compatible
    fallback when targets vary, or a verified fixed ISA for controlled deployments.
    Both require tail handling and equivalence tests.
 
@@ -78,6 +70,7 @@ an approximate, reordered, or mixed-precision algorithm.
 
 - Build a readable reference path before intrinsics, lossy precision, relaxed
   math, or concurrency.
+- Compare every optimized path against that reference.
 - Create correctness tests covering empty, tiny, tail, misaligned, extreme,
   NaN/Inf, sparse/dense, and aliasing cases that the contract permits.
 - Benchmark the actual hot operation with realistic data. Warm up, prevent

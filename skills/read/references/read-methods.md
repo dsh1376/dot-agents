@@ -14,7 +14,7 @@ The script owns extraction order and content checks: request the source site and
 scripts/fetch.sh --use-proxy "{url}"
 ```
 
-Do not send authenticated, internal, or otherwise sensitive URLs to third-party extraction services or reader plugins. An installed plugin is an optional reader under the same privacy boundary, not automatic permission to disclose a URL. If a reader returns JSON, extract its Markdown-bearing field before answering or saving.
+An installed reader plugin is optional and falls under the same Hard rule in `SKILL.md` as `--use-proxy`.
 
 ## X/Twitter
 
@@ -84,7 +84,7 @@ curl -fL "{pdf_url}" -o "$READ_PDF_DIR/input.pdf"
 pdftotext -layout "$READ_PDF_DIR/input.pdf" -
 ```
 
-If local extraction fails, a third-party PDF reader may be used only for a public URL with user opt-in, under the same boundary as the built-in fetcher. Never treat failure as consent.
+If local extraction fails, a third-party PDF reader may be used only for a public URL with user opt-in.
 
 ### Local PDF file
 
